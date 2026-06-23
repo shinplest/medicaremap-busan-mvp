@@ -1,0 +1,117 @@
+{
+  "iteration": 18,
+  "created_at": "2026-06-23 13:37:57 KST",
+  "validator_role": "독립 검증자: 작성물과 분리해 원천 CSV/코드/산출 CSV를 재계산",
+  "source_files": {
+    "15127987": {
+      "sha256": "dad82c7a2d107a620f5ec1c8ad8d964b5fd0aeda7679798702b6959fe1d80e95",
+      "bytes": 1616,
+      "relative_path": "downloads/15127987.csv",
+      "header": [
+        "연번",
+        "약국명",
+        "소재지(도로명)",
+        "위도",
+        "경도",
+        "전화번호",
+        "관리지역",
+        "데이터 기준일"
+      ],
+      "data_rows": 16
+    },
+    "15026061": {
+      "sha256": "6eddf1f50d30b926411596c8de758b6898b84e86ca2cb95591feb4d868dc60cd",
+      "bytes": 47355,
+      "relative_path": "downloads/15026061.csv",
+      "header": [
+        "의료기관명",
+        "의료기관 종별",
+        "의료기관주소(도로명)",
+        "의료기관전화번호"
+      ],
+      "data_rows": 534
+    },
+    "3078910": {
+      "sha256": "1e9f33f4c48321528539c36405c03910b07ce0c8bc3be0977033d46bc5a33192",
+      "bytes": 12066,
+      "relative_path": "downloads/3078910.csv",
+      "header": [
+        "순번",
+        "약국명칭",
+        "약국소재지(도로명)",
+        "전화번호"
+      ],
+      "data_rows": 156
+    },
+    "risk_scores": {
+      "sha256": "101701e79c111466583c0e8198737bad318a3a466a0c7f6199784d96de40447d",
+      "bytes": 14814,
+      "relative_path": "risk_scores_dongnae_hourly.csv",
+      "header": [
+        "dong",
+        "lat",
+        "lon",
+        "hour",
+        "population_proxy",
+        "nearest_night_pharmacy_km",
+        "risk_score"
+      ],
+      "data_rows": 312
+    },
+    "pharmacies_real": {
+      "sha256": "20ab0cb96e1e0ec8cb4fb35a88ad6e2fa77cfc8af2c2498343ac7c34f8a92f85",
+      "bytes": 2413,
+      "relative_path": "pharmacies_real.json"
+    },
+    "app": {
+      "sha256": "de3b34532dc2c8e0d948534c2a35479f2839d90d2bef69e025cb020048908f42",
+      "bytes": 4720,
+      "relative_path": "app.py"
+    },
+    "index": {
+      "sha256": "5a968c8f15e9d8089a4e61539b4a9255f2a3470ace769ad549897f135276e4a7",
+      "bytes": 4939,
+      "relative_path": "index.html"
+    }
+  },
+  "computed_checks": {
+    "15127987_official_total_rows": 16,
+    "15127987_rows_with_coordinates": 12,
+    "15127987_expression_required": "16행 중 좌표 12행, 좌표 미집계 4행은 지오코딩 보완 대상",
+    "15026061_rows": 534,
+    "15026061_pharmacy_keyword_rows": 0,
+    "3078910_rows": 156,
+    "risk_rows": 312,
+    "risk_expected": "13 행정동 × 24시간 = 312행",
+    "risk_structure_pass": true,
+    "risk_dong_count": 13,
+    "risk_hour_count": 24,
+    "risk_score_min_max_avg": [
+      18.97,
+      62.82,
+      37.75
+    ],
+    "night_slots_22_23_0_1": 52,
+    "top_risk_slot": {
+      "dong": "안락2동",
+      "hour": 0,
+      "risk_score": 62.82
+    },
+    "life_population_meta_rows": {
+      "15142761_time": 531311,
+      "15142760_age": 50294,
+      "15142759_gender": 7184
+    },
+    "3056601_label_status": "2026-06-23 동래구 구급 4행 조회까지만 확인. 독립 백테스트 아님."
+  },
+  "honesty_gate": {
+    "public_url_claimed": false,
+    "final_backtest_claimed": false,
+    "signature_or_sensitive_info_generated": false,
+    "manual_open_items": [
+      "서식1/2/3 자필서명·민감정보 직접 기입",
+      "실제 공개 URL 발급 및 외부망 캡처",
+      "과거 구급/응급 라벨 확보 후 후반 20% 독립 테스트셋 재산출"
+    ]
+  }
+}
