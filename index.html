@@ -1,14 +1,72 @@
-<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>MediCareMap Busan — Iteration 19 Public MVP</title>
+<!doctype html><html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>메디케어맵 부산 — 심야·이동 의료 접근성 AI</title>
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap');
-:root{--bg:#07111f;--panel:#0e1b2e;--card:#13233a;--text:#eef6ff;--muted:#9bb1c8;--cyan:#42d3ff;--green:#6ee7b7;--yellow:#facc15;--red:#fb7185}
-*{box-sizing:border-box} body{margin:0;font-family:Inter,system-ui,sans-serif;background:radial-gradient(circle at 20% 0,#16335a 0,#07111f 42%,#050914 100%);color:var(--text)}
-.wrap{max-width:1180px;margin:0 auto;padding:34px 24px 70px} .hero{display:grid;grid-template-columns:1.1fr .9fr;gap:24px;align-items:stretch} h1{font-size:54px;line-height:1.02;margin:16px 0} h2{font-size:24px;margin:0 0 14px} .pill{display:inline-flex;border:1px solid rgba(66,211,255,.35);color:#9be8ff;border-radius:999px;padding:8px 12px;background:rgba(66,211,255,.08);font-size:13px}
-.card{background:linear-gradient(180deg,rgba(19,35,58,.92),rgba(8,18,32,.92));border:1px solid rgba(155,177,200,.16);border-radius:24px;padding:22px;box-shadow:0 20px 70px rgba(0,0,0,.35)} .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:22px 0} .metric{background:#0b1728;border:1px solid rgba(255,255,255,.08);border-radius:18px;padding:16px} .metric b{font-size:28px;color:var(--green)} .muted{color:var(--muted)} table{width:100%;border-collapse:collapse;margin-top:8px} td,th{padding:11px;border-bottom:1px solid rgba(255,255,255,.08);text-align:left;font-size:14px} th{color:#bdefff} .warn{border-color:rgba(250,204,21,.45);background:rgba(250,204,21,.08)} .ok{color:var(--green)} .no{color:var(--yellow)} .flow{display:grid;grid-template-columns:repeat(3,1fr);gap:14px} .step{padding:16px;border-radius:18px;background:#0a1626;border:1px solid rgba(255,255,255,.08)} code{background:#08111e;border:1px solid rgba(255,255,255,.1);border-radius:8px;padding:2px 6px;color:#a7f3d0} @media(max-width:850px){.hero,.flow{grid-template-columns:1fr}.grid{grid-template-columns:1fr 1fr}h1{font-size:38px}}
-</style></head><body><main class="wrap">
-<section class="hero"><div class="card"><span class="pill">부산 공공데이터·AI 창업경진대회 · 제품/서비스 개발</span><h1>메디케어맵 부산</h1><p class="muted">심야·이동 의료 접근성 예측·배치 AI. 이 패키지는 GitHub Pages에 실제 공개 배포된 정적 MVP 대시보드입니다. Streamlit 인터랙티브 버전은 동일 payload로 배포 가능합니다.</p><div class="grid"><div class="metric"><b>312</b><br><span class="muted">동래구 행정동×시간 위험점수</span></div><div class="metric"><b>16/12</b><br><span class="muted">공공심야약국 16행 중 좌표 12행</span></div><div class="metric"><b>534+156</b><br><span class="muted">의료기관 534 / 약국 156 분리</span></div><div class="metric"><b>4</b><br><span class="muted">MVP 캡처 4종</span></div></div></div>
-<div class="card warn"><h2>PASS Gate 상태</h2><table><tr><th>Gate</th><th>상태</th></tr><tr><td>Word 산출물</td><td class="ok">생성 완료</td></tr><tr><td>공개 URL/외부접속</td><td class="no">실제 공개 URL 발급 및 curl/browser 외부 접속 확인</td></tr><tr><td>독립 백테스트</td><td class="no">3056601 금일 구급 4행 확인까지만, 과거 라벨 필요</td></tr><tr><td>서명/민감정보</td><td class="no">대표 직접 기입 필요</td></tr></table></div></section>
-<section class="card" style="margin-top:20px"><h2>공식 데이터 정정 반영</h2><table><tr><th>ID</th><th>데이터</th><th>검증 표현</th><th>역할</th></tr><tr><td>15127987</td><td>공공심야약국</td><td>공식 CSV 16행 중 좌표 12행, 좌표 미집계 4행은 지오코딩 보완 대상</td><td>심야 공급 위치</td></tr><tr><td>15026061</td><td>동래구 의료기관</td><td>약국 미포함 534행</td><td>의료기관 공급 레이어</td></tr><tr><td>3078910</td><td>동래구 약국 현황</td><td>156행 별도 추가</td><td>일반 약국 공급 보조</td></tr><tr><td>15142761/60/59</td><td>생활인구 3종</td><td>시간 531,311 / 연령 50,294 / 성별 7,184행</td><td>야간 수요·고령 가중치·형평성</td></tr><tr><td>3056601</td><td>금일출동정보</td><td>2026-06-23 동래구 구급 4행 조회, 백테스트 아님</td><td>검증 라벨 후보</td></tr></table></section>
-<section class="flow" style="margin-top:20px"><div class="step"><h2>1. 로컬 실행</h2><p><code>pip install -r requirements.txt</code><br><code>streamlit run app.py</code></p></div><div class="step"><h2>2. GitHub Pages</h2><p><code>index.html</code>와 캡처/JSON을 repo root 또는 <code>docs/</code>에 배치 후 Pages 활성화.</p></div><div class="step"><h2>3. 제출 전</h2><p>공개 URL 접속 캡처, QR 재생성, 대표 서명/민감정보 기입, 3056601 과거 라벨 확보.</p></div></section>
-</main></body></html>
+:root{--bg:#0b1020;--card:#141a2e;--line:#26304d;--t:#e8edf8;--mut:#9aa6c2;--red:#ff5a5f;--org:#ffa53b;--pur:#8b7bff;--blue:#3ea6ff}
+*{box-sizing:border-box}body{margin:0;font-family:'Malgun Gothic','Apple SD Gothic Neo',system-ui,sans-serif;background:linear-gradient(160deg,#0b1020,#0e1426);color:var(--t)}
+.wrap{max-width:980px;margin:0 auto;padding:28px 20px 60px}
+.tag{display:inline-block;font-size:12px;color:var(--mut);border:1px solid var(--line);border-radius:20px;padding:4px 12px;margin-bottom:14px}
+h1{font-size:34px;margin:6px 0 8px;line-height:1.2}
+.lead{color:var(--mut);font-size:16px;line-height:1.7;max-width:760px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:26px 0}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+.stat b{font-size:24px;color:var(--blue)}.stat span{display:block;color:var(--mut);font-size:12px;margin-top:4px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;margin:18px 0}
+h2{font-size:20px;margin:0 0 14px}
+.row{display:flex;align-items:center;gap:12px;margin:9px 0}
+.row .nm{width:150px;font-size:14px}.row .nm small{display:block;color:var(--mut);font-size:11px}
+.bar{flex:1;height:16px;background:#1c2440;border-radius:9px;overflow:hidden}
+.bar i{display:block;height:100%;border-radius:9px}
+.row .v{width:54px;text-align:right;font-weight:700}
+.how{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.step{background:#10162b;border:1px solid var(--line);border-radius:12px;padding:14px}
+.step b{color:var(--blue)}
+table{width:100%;border-collapse:collapse;font-size:13px}
+td,th{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left}th{color:var(--mut);font-weight:600}
+.foot{color:var(--mut);font-size:12px;margin-top:24px;line-height:1.6}
+.cta{display:inline-block;margin-top:6px;color:var(--blue)}
+</style></head><body><div class="wrap">
+<span class="tag">2026 부산광역시 공공데이터·AI 활용 창업경진대회 · 제품/서비스 개발 부문</span>
+<h1>메디케어맵 부산</h1>
+<p class="lead">심야·이동 의료 접근성 예측·배치 AI. <b>“어느 동네에서, 몇 시에, 누가 아프면 갈 곳이 없는가”</b>를 시간대별 생활인구·공공심야약국·의료기관·구급 데이터로 예측하고, 한정된 공공 의료자원(심야약국·이동검진)을 사각지대에 최적 배치합니다. 동래구 실데이터 기반 파일럿.</p>
+<div class="grid">
+<div class="stat"><b>312</b><span>동래구 행정동×시간 위험점수</span></div>
+<div class="stat"><b>16</b><span>공공심야약국 (좌표 12)</span></div>
+<div class="stat"><b>534 / 156</b><span>의료기관 / 약국 분리</span></div>
+<div class="stat"><b>58.9만</b><span>시간 생활인구 행수</span></div>
+</div>
+
+<div class="card"><h2>① 메인 위험지도 — 동래구 0시 의료 사각 위험 Top 10</h2>
+<div class="row"><div class="nm">안락2동<small>27,625명 · 3.40km</small></div><div class="bar"><i style="width:100%;background:var(--red)"></i></div><div class="v">62.8</div></div>
+<div class="row"><div class="nm">사직1동<small>21,125명 · 3.03km</small></div><div class="bar"><i style="width:82%;background:var(--red)"></i></div><div class="v">51.3</div></div>
+<div class="row"><div class="nm">수민동<small>28,250명 · 2.67km</small></div><div class="bar"><i style="width:80%;background:var(--org)"></i></div><div class="v">50.6</div></div>
+<div class="row"><div class="nm">사직3동<small>19,500명 · 3.04km</small></div><div class="bar"><i style="width:78%;background:var(--org)"></i></div><div class="v">49.4</div></div>
+<div class="row"><div class="nm">안락1동<small>22,250명 · 2.79km</small></div><div class="bar"><i style="width:78%;background:var(--org)"></i></div><div class="v">48.9</div></div>
+<div class="row"><div class="nm">사직2동<small>22,750명 · 3.10km</small></div><div class="bar"><i style="width:77%;background:var(--pur)"></i></div><div class="v">48.3</div></div>
+<div class="row"><div class="nm">온천3동<small>30,125명 · 1.58km</small></div><div class="bar"><i style="width:76%;background:var(--pur)"></i></div><div class="v">47.6</div></div>
+<p class="foot" style="margin:10px 0 0">위험점수 = 야간 생활인구(수요) × 고령 가중 ÷ 가까운 심야약국 접근거리(공급). 동래구 13개 행정동 × 24시간 = 312 슬롯.</p></div>
+
+<div class="card"><h2>③ 배치 시뮬레이터 — 심야약국 1곳 추가 효과</h2>
+<p class="lead" style="margin:0 0 12px">22~01시 공급 공백 슬롯에서 후보 행정동별 추가 커버(생활인구) 증분을 계산. 1순위 후보 <b style="color:var(--t)">수민동</b>, 추가 커버 추정 약 <b style="color:var(--t)">92,660명</b>.</p>
+<div class="row"><div class="nm">수민동</div><div class="bar"><i style="width:100%;background:var(--red)"></i></div><div class="v">9.3만</div></div>
+<div class="row"><div class="nm">안락2동</div><div class="bar"><i style="width:98%;background:var(--red)"></i></div><div class="v">9.1만</div></div>
+<div class="row"><div class="nm">온천3동</div><div class="bar"><i style="width:91%;background:var(--org)"></i></div><div class="v">8.4만</div></div>
+<div class="row"><div class="nm">명륜동</div><div class="bar"><i style="width:88%;background:var(--org)"></i></div><div class="v">8.1만</div></div>
+</div>
+
+<div class="card"><h2>작동 방식</h2><div class="how">
+<div class="step"><b>1. 수요 추정</b><br>시간대 생활인구(531,311행)로 야간 실제 수요·고령 가중 산출</div>
+<div class="step"><b>2. 공급 매핑</b><br>공공심야약국·의료기관·약국 좌표로 접근거리 계산</div>
+<div class="step"><b>3. 예측·처방</b><br>사각 위험점수 + 추가 배치 커버 증분(calc_coverage_delta)</div>
+</div></div>
+
+<div class="card"><h2>활용 공공데이터</h2><table>
+<tr><th>데이터</th><th>ID</th><th>역할</th></tr>
+<tr><td>일별 행정동 시간/연령/성별 생활인구</td><td>15142761 / 60 / 59</td><td>야간 수요·고령 가중·형평성</td></tr>
+<tr><td>공공심야약국</td><td>15127987</td><td>심야 공급(밤10시~새벽1시)</td></tr>
+<tr><td>동래구 의료기관 / 약국</td><td>15026061 / 3078910</td><td>의료·약국 공급 레이어</td></tr>
+<tr><td>부산소방 구조구급</td><td>3056601</td><td>응급 수요 검증 라벨(확보 예정)</td></tr>
+</table></div>
+
+<p class="foot">(주)두잇나우(DoITNow) · 동래구 실데이터 파일럿 · 본 페이지는 제품 소개용 정적 대시보드이며 인터랙티브(Streamlit) 버전으로 확장 배포 가능합니다.</p>
+</div></body></html>
